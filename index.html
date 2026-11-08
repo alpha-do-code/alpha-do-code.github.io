@@ -202,7 +202,7 @@
           <span class="stat-label" data-i18n="stats.job">Full stack en poste chez FEVEO 2050</span>
         </div>
         <div class="stat reveal">
-          <span class="stat-num" data-count="2">2</span>
+          <span class="stat-num" data-count="3">3</span>
           <span class="stat-label" data-i18n="stats.prod">Produits mis en ligne seul, de la conception au déploiement</span>
         </div>
         <div class="stat reveal">
@@ -324,6 +324,7 @@
               <li class="chip">PostGIS</li>
               <li class="chip">Supabase</li>
               <li class="chip">SQLite</li>
+              <li class="chip">IndexedDB</li>
               <li class="chip">Redis</li>
               <li class="chip">MySQL</li>
             </ul>
@@ -489,6 +490,44 @@
                 <span class="plink plink-muted">
                   <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo privé</span>
                 </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- GeoTopo -->
+          <article class="project spot reveal">
+            <div class="project-media">
+              <svg class="icon project-icon"><use href="#i-map-pin"/></svg>
+              <span class="project-status status-live" data-live="https://geotopo.ailleur-pro.workers.dev">
+                <span class="pulse-dot pulse-dot-sm"></span>
+                <span data-i18n="projects.live_beta">En ligne · bêta</span>
+                <span class="live-check" data-i18n="projects.verified" hidden>vérifié à l'instant</span>
+              </span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">GeoTopo</h3>
+              <p class="project-role" data-i18n="projects.geo_role">Suivi de travaux de topographie · projet mené seul · 2026</p>
+              <p class="project-desc" data-i18n="projects.geo_desc">
+                Application pour les équipes de topographie et de géodésie, du terrain à
+                l'acceptation : exigences du cahier des charges, saisie des points hors
+                ligne, calcul des écarts et de l'EMQ, verdict d'acceptabilité validé par le
+                contrôleur, PV imprimable. Gestion du chantier avec planning Gantt, matrice
+                RACI et indicateurs de résultats. PWA Next.js avec base locale IndexedDB,
+                synchronisée avec une API NestJS, Prisma et PostgreSQL. Worker Cloudflare
+                devant l'API sur Render. Audit de sécurité en 20 points.
+              </p>
+              <p class="project-note" data-i18n="projects.geo_note">
+                <svg class="icon"><use href="#i-dot"/></svg>
+                Première version en ligne ; seuils et référentiels encore à valider avec des topographes en exercice.
+              </p>
+              <ul class="chips chips-sm">
+                <li class="chip">Next.js</li><li class="chip">PWA</li><li class="chip">NestJS</li>
+                <li class="chip">Prisma</li><li class="chip">PostgreSQL</li><li class="chip">Cloudflare</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://geotopo.ailleur-pro.workers.dev/installer/" target="_blank" rel="noopener" class="plink plink-primary">
+                  <svg class="icon"><use href="#i-external"/></svg><span data-i18n="projects.app">Voir l'application</span>
+                </a>
               </div>
             </div>
           </article>

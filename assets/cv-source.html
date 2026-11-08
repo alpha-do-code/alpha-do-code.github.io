@@ -12,7 +12,7 @@
     --accent:#2F49B8; --line:#DCE1EA; --band:#0B0F14;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  @page{ size:A4; margin:13mm 14mm; }
+  @page{ size:A4; margin:11mm 14mm; }
   html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   body{
     font-family:"Inter",-apple-system,system-ui,sans-serif;
@@ -31,7 +31,7 @@
   .contact a{ color:inherit; text-decoration:none; }
 
   /* Sections */
-  section{ margin-bottom:7pt; }
+  section{ margin-bottom:6pt; }
   h2{ font-size:9.5pt; font-weight:700; text-transform:uppercase; letter-spacing:.16em;
     color:var(--accent); padding-bottom:2.5pt; border-bottom:1px solid var(--line); margin-bottom:6pt; }
   .lead{ color:var(--soft); }
@@ -140,6 +140,15 @@
     </div>
 
     <div class="entry">
+      <div class="t">GeoTopo, application de suivi des travaux de topographie en ligne (bêta)</div>
+      <div class="m">Projet mené seul · 2026 · geotopo.ailleur-pro.workers.dev</div>
+      <ul>
+        <li>Saisie terrain hors ligne, calcul de l'EMQ, verdict d'acceptabilité, PV imprimable, planning Gantt, RACI</li>
+        <li><b>PWA hors ligne synchronisée</b> : Next.js, IndexedDB, API NestJS, Prisma, PostgreSQL, Cloudflare, Render, audit en 20 points</li>
+      </ul>
+    </div>
+
+    <div class="entry">
       <div class="t">AGACHU — Plateforme de commerce multi-univers <span class="m">(en développement)</span></div>
       <div class="m">Projet personnel mené avec un associé · NestJS, Next.js, TypeScript, Prisma, PostgreSQL, Redis</div>
       <ul>
@@ -188,7 +197,7 @@
     <p><b>Langages</b> &nbsp; JavaScript · TypeScript · Python · Java · PHP · C · Dart</p>
     <p><b>Front-end</b> &nbsp; React · Next.js · Angular · Vite · Tailwind CSS</p>
     <p><b>Back-end</b> &nbsp; Node.js · Express · NestJS · Prisma · Laravel · API REST · JWT</p>
-    <p><b>Bases de données</b> &nbsp; MongoDB · PostgreSQL / PostGIS · Supabase · SQLite · Redis · MySQL</p>
+    <p><b>Bases de données</b> &nbsp; MongoDB · PostgreSQL / PostGIS · Supabase · SQLite · IndexedDB · Redis · MySQL</p>
     <p><b>Mobile &amp; bureau</b> &nbsp; Flutter · PWA · PyQt6 · Tkinter</p>
     <p><b>Déploiement &amp; outils</b> &nbsp; Vercel · Render · Cloudflare Workers · MongoDB Atlas · Cloudinary · Turborepo · Git · GitHub · GitHub Actions · Ansible · notions de Docker</p>
   </section>
