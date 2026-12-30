@@ -14,26 +14,28 @@
   <meta property="og:description" content="Full stack React / Node.js / TypeScript. Je conçois et fais tourner des plateformes web transactionnelles, du front à la production.">
   <meta property="og:locale" content="fr_SN">
 
-  <meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Sora:wght@300;400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2026-12-30">
 
   <script>
     // No-FOUC : appliquer le thème enregistré avant le premier rendu
     (function () {
       try {
-        var saved = localStorage.getItem("theme");
-        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        var theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", theme);
         var lang = localStorage.getItem("lang");
         if (lang) document.documentElement.setAttribute("lang", lang);
+        // séquence de démarrage : une fois par visite, jamais si animations réduites ou lien vers une section
+        if (!sessionStorage.getItem("boot") && !location.hash && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("boot");
+        }
       } catch (e) {}
     })();
   </script>
@@ -84,6 +86,8 @@
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
   </svg>
 
+  <canvas class="particules" id="particules" aria-hidden="true"></canvas>
+
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <a href="#main" class="skip-link" data-i18n="a11y.skip">Aller au contenu</a>
@@ -127,13 +131,7 @@
 
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="hero">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-grid hero-grid-hl"></div>
-        <div class="hero-spot"></div>
-        <div class="hero-glow hero-glow-1"></div>
-        <div class="hero-glow hero-glow-2"></div>
-      </div>
+      <div class="hero-smoke" aria-hidden="true"></div>
 
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -142,10 +140,9 @@
             <span data-i18n="hero.eyebrow">Développeur Full Stack · Thiès, Sénégal</span>
           </p>
 
-          <h1 class="hero-title">
-            <span class="w"><span style="--i:0">Mamadou</span></span>
-            <span class="w"><span style="--i:1">Alpha</span></span>
-            <span class="w"><span style="--i:2"><span class="grad grad-flow">BALDE</span></span></span>
+          <h1 class="hero-title" aria-label="Mamadou Alpha Balde">
+            <span class="line" data-decode aria-hidden="true">Mamadou Alpha</span>
+            <span class="line name" data-decode aria-hidden="true">Balde</span>
           </h1>
 
           <p class="hero-lead reveal" data-i18n="hero.lead">
@@ -180,11 +177,71 @@
             <img src="assets/profile.jpg" width="820" height="923"
                  alt="Portrait de Mamadou Alpha BALDE" fetchpriority="high">
           </div>
-          <div class="hero-orbit">
-            <span class="float-chip chip-1">React</span>
-            <span class="float-chip chip-2">Node.js</span>
-            <span class="float-chip chip-3">TypeScript</span>
-            <span class="float-chip chip-4">MongoDB</span>
+          <svg class="hero-schema" viewBox="0 0 460 540" aria-hidden="true">
+            <defs>
+              <linearGradient id="axeHaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A93FF" stop-opacity="0"/><stop offset="1" stop-color="#4A93FF"/></linearGradient>
+              <linearGradient id="axeBas" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4A93FF" stop-opacity="0"/><stop offset="1" stop-color="#4A93FF"/></linearGradient>
+            </defs>
+            <rect x="229.5" y="0" width="1" height="56" fill="url(#axeHaut)"/>
+            <path class="losange" d="M230 63l6 6-6 6-6-6z"/>
+            <circle class="trait trait-ext" cx="230" cy="269" r="200" stroke-dasharray="88 12" pathLength="400" stroke-dashoffset="-6"/>
+            <circle class="trait trait-int" cx="230" cy="269" r="176" pathLength="1" opacity=".5"/>
+            <circle class="signal" cx="230" cy="269" r="200" pathLength="100"/>
+            <path class="losange" d="M230 463l6 6-6 6-6-6z"/>
+            <rect x="229.5" y="482" width="1" height="58" fill="url(#axeBas)"/>
+          </svg>
+          <span class="node node-1" style="left:18%;top:24%">React</span>
+          <span class="node node-2" style="left:85%;top:28%">Node.js</span>
+          <span class="node node-3" style="left:84%;top:72%">TypeScript</span>
+          <span class="node node-4" style="left:14%;top:70%">MongoDB</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="console reveal" id="terminal">
+          <ul class="board">
+            <li class="board-title" data-i18n="board.title">Mes services en ligne, testés à l'instant depuis votre navigateur</li>
+            <li class="service" data-service="https://gayetech-store.vercel.app/">
+              <a href="https://gayetech-store.vercel.app/" target="_blank" rel="noopener">GayeTech Store</a>
+              <span class="service-state">
+                <span data-state="wait" data-i18n="board.wait">vérification</span>
+                <span data-state="ok" hidden><span data-i18n="board.ok">répond en</span> <span class="ms"></span></span>
+                <span data-state="ko" data-i18n="board.ko" hidden>non vérifié</span>
+              </span>
+            </li>
+            <li class="service" data-service="https://tailleur20.ailleur-pro.workers.dev">
+              <a href="https://tailleur20.ailleur-pro.workers.dev" target="_blank" rel="noopener">Tailleur 2.0</a>
+              <span class="service-state">
+                <span data-state="wait" data-i18n="board.wait">vérification</span>
+                <span data-state="ok" hidden><span data-i18n="board.ok">répond en</span> <span class="ms"></span></span>
+                <span data-state="ko" data-i18n="board.ko" hidden>non vérifié</span>
+              </span>
+            </li>
+            <li class="service" data-service="https://geotopo.ailleur-pro.workers.dev/installer/">
+              <a href="https://geotopo.ailleur-pro.workers.dev/installer/" target="_blank" rel="noopener">GeoTopo</a>
+              <span class="service-state">
+                <span data-state="wait" data-i18n="board.wait">vérification</span>
+                <span data-state="ok" hidden><span data-i18n="board.ok">répond en</span> <span class="ms"></span></span>
+                <span data-state="ko" data-i18n="board.ko" hidden>non vérifié</span>
+              </span>
+            </li>
+          </ul>
+          <div class="term-screen">
+            <p class="term-hint" data-i18n="term.hint">Ce terminal fonctionne : tapez une commande, ou choisissez-en une.</p>
+            <div class="term-out" role="log" aria-live="off"></div>
+            <form class="term-line" autocomplete="off">
+              <label for="termInput">alpha@thies:~$</label>
+              <input id="termInput" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Commande du terminal">
+            </form>
+          </div>
+          <div class="term-keys">
+            <button type="button" data-cmd="aide" data-cmd-en="help" data-i18n="term.help">aide</button>
+            <button type="button" data-cmd="projets" data-cmd-en="projects" data-i18n="term.projects">projets</button>
+            <button type="button" data-cmd="services" data-cmd-en="services" data-i18n="term.services">services</button>
+            <button type="button" data-cmd="git log" data-cmd-en="git log" data-i18n="term.git">git log</button>
+            <button type="button" data-cmd="portrait" data-cmd-en="portrait" data-i18n="term.portrait">portrait</button>
+            <button type="button" data-cmd="stack" data-cmd-en="stack" data-i18n="term.stack">stack</button>
+            <button type="button" data-cmd="contact" data-cmd-en="contact" data-i18n="term.contact">contact</button>
           </div>
         </div>
       </div>
@@ -244,28 +301,28 @@
           </div>
 
           <ul class="about-cards reveal">
-            <li class="about-card spot">
+            <li class="about-card">
               <svg class="icon"><use href="#i-cap"/></svg>
               <div>
                 <strong data-i18n="about.card_edu_t">Licence Génie Logiciel</strong>
                 <span data-i18n="about.card_edu_d">UIDT Thiès · 2022-2025</span>
               </div>
             </li>
-            <li class="about-card spot">
+            <li class="about-card">
               <svg class="icon"><use href="#i-map-pin"/></svg>
               <div>
                 <strong data-i18n="about.card_loc_t">Thiès, Sénégal</strong>
                 <span data-i18n="about.card_loc_d">Originaire de Dakar · fuseau UTC+0</span>
               </div>
             </li>
-            <li class="about-card spot">
+            <li class="about-card">
               <svg class="icon"><use href="#i-globe"/></svg>
               <div>
                 <strong data-i18n="about.card_lang_t">Français, Anglais, Wolof, Pulaar</strong>
                 <span data-i18n="about.card_lang_d">Anglais : bon niveau académique, doc technique</span>
               </div>
             </li>
-            <li class="about-card spot">
+            <li class="about-card">
               <svg class="icon"><use href="#i-sparkles"/></svg>
               <div>
                 <strong data-i18n="about.card_ai_t">Cap IA &amp; data</strong>
@@ -351,7 +408,7 @@
               <li class="chip">Cloudinary</li>
               <li class="chip">Cloudflare Workers</li>
               <li class="chip">Turborepo</li>
-              <li class="chip">Docker (notions)</li>
+              <li class="chip" data-i18n="stack.docker">Docker (notions)</li>
               <li class="chip">Ansible</li>
             </ul>
           </article>
@@ -359,9 +416,9 @@
           <article class="stack-card reveal spot">
             <div class="stack-card-head"><svg class="icon"><use href="#i-cpu"/></svg><h3 data-i18n="stack.ai">IA &amp; data</h3></div>
             <ul class="chips">
-              <li class="chip">Machine learning (certifié)</li>
+              <li class="chip" data-i18n="stack.ml">Machine learning (certifié)</li>
               <li class="chip">Python</li>
-              <li class="chip">Analyse de données</li>
+              <li class="chip" data-i18n="stack.analysis">Analyse de données</li>
               <li class="chip chip-soon" data-i18n="stack.deepening">en approfondissement</li>
             </ul>
           </article>
@@ -385,7 +442,7 @@
         <div class="projects">
 
           <!-- GayeTech Store -->
-          <article class="project project-feature spot reveal">
+          <article data-schema="gayetech" class="project project-feature spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-bag"/></svg>
               <span class="project-status status-live" data-live="https://gayetech-store.vercel.app/">
@@ -393,6 +450,7 @@
                 <span data-i18n="projects.live">En production</span>
                 <span class="live-check" data-i18n="projects.verified" hidden>vérifié à l'instant</span>
               </span>
+              <ol class="flow"><li><span>React</span></li><li><span>Express</span></li><li><span>MongoDB</span></li></ol>
             </div>
             <div class="project-body">
               <h3 class="project-title">GayeTech Store</h3>
@@ -405,7 +463,6 @@
                 limitation de débit.
               </p>
               <p class="project-note" data-i18n="projects.gaye_note">
-                <svg class="icon"><use href="#i-dot"/></svg>
                 Paiement mobile Wave en cours d'intégration, désactivé côté interface tant
                 qu'il n'est pas opérationnel.
               </p>
@@ -424,17 +481,18 @@
             </div>
           </article>
 
-          <!-- Plateforme communautaire FEVEO -->
-          <article class="project project-feature spot reveal">
+          <!-- Plateforme communautaire -->
+          <article data-schema="communaute" class="project project-feature spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-users"/></svg>
               <span class="project-status status-work">
                 <svg class="icon"><use href="#i-briefcase"/></svg>
                 <span data-i18n="projects.company">Projet en entreprise</span>
               </span>
+              <ol class="flow"><li><span>React</span></li><li><span>Express</span></li><li><span>MongoDB</span></li></ol>
             </div>
             <div class="project-body">
-              <h3 class="project-title" data-i18n="projects.comm_title">Plateforme communautaire — FEVEO 2050</h3>
+              <h3 class="project-title" data-i18n="projects.comm_title">Plateforme communautaire</h3>
               <p class="project-role" data-i18n="projects.comm_role">Contribution au front-end et à l'API · v1 livrée · 2026</p>
               <p class="project-desc" data-i18n="projects.comm_desc">
                 Première version d'un espace communautaire et de messagerie pour une
@@ -454,8 +512,69 @@
             </div>
           </article>
 
+          <!-- Marketplace -->
+          <article data-schema="market" class="project spot reveal">
+            <div class="project-media">
+              <svg class="icon project-icon"><use href="#i-bag"/></svg>
+              <span class="project-status status-work">
+                <svg class="icon"><use href="#i-briefcase"/></svg>
+                <span data-i18n="projects.company">Projet en entreprise</span>
+              </span>
+              <ol class="flow"><li><span>React</span></li><li><span>Express</span></li><li><span>MongoDB</span></li><li><span>Wave</span></li></ol>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="projects.market_title">Marketplace</h3>
+              <p class="project-role" data-i18n="projects.market_role">Participation en équipe · améliorations et corrections de bugs · 2026</p>
+              <p class="project-desc" data-i18n="projects.market_desc">
+                Boutique en ligne et magasins de la communauté : catalogue, commandes, caisse,
+                entrepôts, stock et paiement Wave. J'ai participé à améliorer la plateforme et à
+                corriger ses bugs, notamment sur la caisse, le stock, le suivi des magasins et la
+                commande sur téléphone.
+              </p>
+              <ul class="chips chips-sm">
+                <li class="chip">React</li><li class="chip">Vite</li><li class="chip">Node.js</li>
+                <li class="chip">Express</li><li class="chip">MongoDB</li><li class="chip">Wave</li>
+              </ul>
+              <div class="project-links">
+                <span class="plink plink-muted">
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Formation en ligne -->
+          <article data-schema="lms" class="project spot reveal">
+            <div class="project-media">
+              <svg class="icon project-icon"><use href="#i-cap"/></svg>
+              <span class="project-status status-work">
+                <svg class="icon"><use href="#i-briefcase"/></svg>
+                <span data-i18n="projects.company">Projet en entreprise</span>
+              </span>
+              <ol class="flow"><li><span>React</span></li><li><span>Express</span></li><li><span>MongoDB</span></li></ol>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" data-i18n="projects.lms_title">Formation en ligne</h3>
+              <p class="project-role" data-i18n="projects.lms_role">Participation en équipe · améliorations et corrections de bugs · 2026</p>
+              <p class="project-desc" data-i18n="projects.lms_desc">
+                Plateforme de vente et de suivi de formations. J'ai participé à améliorer la
+                plateforme et à corriger ses bugs, notamment sur l'interface, l'espace élève,
+                l'espace professeur, les documents PDF et l'envoi des vidéos.
+              </p>
+              <ul class="chips chips-sm">
+                <li class="chip">React</li><li class="chip">Vite</li><li class="chip">Tailwind CSS</li>
+                <li class="chip">Node.js</li><li class="chip">Express</li><li class="chip">MongoDB</li>
+              </ul>
+              <div class="project-links">
+                <span class="plink plink-muted">
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
           <!-- Tailleur 2.0 -->
-          <article class="project spot reveal">
+          <article data-schema="tailleur" class="project spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-scissors"/></svg>
               <span class="project-status status-live" data-live="https://tailleur20.ailleur-pro.workers.dev">
@@ -463,6 +582,7 @@
                 <span data-i18n="projects.live_beta">En ligne · bêta</span>
                 <span class="live-check" data-i18n="projects.verified" hidden>vérifié à l'instant</span>
               </span>
+              <ol class="flow"><li><span>Flutter PWA</span></li><li><span>SQLite</span></li><li><span>Supabase</span></li></ol>
             </div>
             <div class="project-body">
               <h3 class="project-title">Tailleur 2.0</h3>
@@ -476,7 +596,6 @@
                 Cloudflare, intégration continue GitHub Actions.
               </p>
               <p class="project-note" data-i18n="projects.tail_note">
-                <svg class="icon"><use href="#i-dot"/></svg>
                 Bêta gratuite, ouverte aux premiers tailleurs testeurs.
               </p>
               <ul class="chips chips-sm">
@@ -488,21 +607,22 @@
                   <svg class="icon"><use href="#i-external"/></svg><span data-i18n="projects.app">Voir l'application</span>
                 </a>
                 <span class="plink plink-muted">
-                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo privé</span>
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
                 </span>
               </div>
             </div>
           </article>
 
           <!-- GeoTopo -->
-          <article class="project spot reveal">
+          <article data-schema="geotopo" class="project spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-map-pin"/></svg>
-              <span class="project-status status-live" data-live="https://geotopo.ailleur-pro.workers.dev">
+              <span class="project-status status-live" data-live="https://geotopo.ailleur-pro.workers.dev/installer/">
                 <span class="pulse-dot pulse-dot-sm"></span>
                 <span data-i18n="projects.live_beta">En ligne · bêta</span>
                 <span class="live-check" data-i18n="projects.verified" hidden>vérifié à l'instant</span>
               </span>
+              <ol class="flow"><li><span>Next.js</span></li><li><span>Worker</span></li><li><span>NestJS</span></li><li><span>PostgreSQL</span></li></ol>
             </div>
             <div class="project-body">
               <h3 class="project-title">GeoTopo</h3>
@@ -517,7 +637,6 @@
                 devant l'API sur Render. Audit de sécurité en 20 points.
               </p>
               <p class="project-note" data-i18n="projects.geo_note">
-                <svg class="icon"><use href="#i-dot"/></svg>
                 Première version en ligne ; seuils et référentiels encore à valider avec des topographes en exercice.
               </p>
               <ul class="chips chips-sm">
@@ -532,14 +651,82 @@
             </div>
           </article>
 
+          <!-- Boulangerie -->
+          <article data-schema="boulangerie" class="project spot reveal">
+            <div class="project-media">
+              <svg class="icon project-icon"><use href="#i-smartphone"/></svg>
+              <span class="project-status status-live">
+                <span class="pulse-dot pulse-dot-sm"></span>
+                <span data-i18n="projects.online">En ligne</span>
+              </span>
+              <ol class="flow"><li><span>React PWA</span></li><li><span>IndexedDB</span></li><li><span>Supabase</span></li></ol>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">Boulangerie</h3>
+              <p class="project-role" data-i18n="projects.boulangerie_role">PWA de gestion, utilisable sans réseau · projet mené seul · 2026</p>
+              <p class="project-desc" data-i18n="projects.boulangerie_desc">
+                Livraisons aux revendeurs, restants, règlements et créances, production, ventes au
+                comptoir, dépenses et bilan, en FCFA. Chaque saisie est enregistrée sur le téléphone,
+                puis envoyée au serveur dès que le réseau revient. Plusieurs boulangeries peuvent
+                s'inscrire, chacune dans un espace séparé par des règles RLS. Le patron et le
+                gestionnaire n'ont pas les mêmes droits, et chaque modification est tracée.
+              </p>
+              <ul class="chips chips-sm">
+                <li class="chip">React</li><li class="chip">TypeScript</li><li class="chip">PWA</li>
+                <li class="chip">Dexie</li><li class="chip">Supabase</li><li class="chip">Cloudflare</li>
+              </ul>
+              <div class="project-links">
+                <span class="plink plink-muted">
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- JOM Consulting -->
+          <article data-schema="jom" class="project spot reveal">
+            <div class="project-media">
+              <svg class="icon project-icon"><use href="#i-globe"/></svg>
+              <span class="project-status status-wip">
+                <svg class="icon"><use href="#i-git-branch"/></svg>
+                <span data-i18n="projects.wip">En développement</span>
+              </span>
+              <ol class="flow"><li><span>Next.js</span></li><li><span data-i18n="projects.jom_static">Export statique</span></li><li><span>Netlify</span></li></ol>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">JOM Consulting</h3>
+              <p class="project-role" data-i18n="projects.jom_role">Site vitrine d'un cabinet de conseil en gestion de projets · 2026</p>
+              <p class="project-desc" data-i18n="projects.jom_desc">
+                Site d'un cabinet installé à Rufisque : trois pôles d'activité avec leurs pages,
+                offre de formation, références et prise de contact par un formulaire en deux
+                étapes. Next.js et TypeScript, exporté en pages statiques et préparé pour
+                Netlify. Les contenus sont réunis dans un seul fichier, pour les mettre à jour
+                sans toucher aux pages.
+              </p>
+              <p class="project-note" data-i18n="projects.jom_note">
+                Textes et images en partie provisoires, en attendant les contenus définitifs du cabinet.
+              </p>
+              <ul class="chips chips-sm">
+                <li class="chip">Next.js</li><li class="chip">React</li><li class="chip">TypeScript</li>
+                <li class="chip">Tailwind CSS</li><li class="chip">Netlify</li>
+              </ul>
+              <div class="project-links">
+                <span class="plink plink-muted">
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
           <!-- AGACHU -->
-          <article class="project spot reveal">
+          <article data-schema="agachu" class="project spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-layers"/></svg>
               <span class="project-status status-wip">
                 <svg class="icon"><use href="#i-git-branch"/></svg>
                 <span data-i18n="projects.wip">En développement</span>
               </span>
+              <ol class="flow"><li><span>Next.js</span></li><li><span>NestJS</span></li><li><span>Prisma</span></li><li><span>PostgreSQL</span></li></ol>
             </div>
             <div class="project-body">
               <h3 class="project-title">AGACHU</h3>
@@ -552,7 +739,6 @@
                 anglais et arabe. Audit de sécurité en 20 points.
               </p>
               <p class="project-note" data-i18n="projects.aga_note">
-                <svg class="icon"><use href="#i-dot"/></svg>
                 Paiements simulés en attendant un vrai fournisseur ; pas encore en ligne.
               </p>
               <ul class="chips chips-sm">
@@ -561,20 +747,21 @@
               </ul>
               <div class="project-links">
                 <span class="plink plink-muted">
-                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo privé</span>
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
                 </span>
               </div>
             </div>
           </article>
 
           <!-- Ndimbeul -->
-          <article class="project spot reveal">
+          <article data-schema="ndimbeul" class="project spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-route"/></svg>
               <span class="project-status status-wip">
                 <svg class="icon"><use href="#i-git-branch"/></svg>
                 <span data-i18n="projects.wip">En développement</span>
               </span>
+              <ol class="flow"><li><span>Flutter</span></li><li><span>Express</span></li><li><span>PostGIS</span></li></ol>
             </div>
             <div class="project-body">
               <h3 class="project-title">Ndimbeul</h3>
@@ -598,13 +785,14 @@
           </article>
 
           <!-- Sen Vaisselle -->
-          <article class="project spot reveal">
+          <article data-schema="vaisselle" class="project spot reveal">
             <div class="project-media">
               <svg class="icon project-icon"><use href="#i-database"/></svg>
               <span class="project-status status-wip">
                 <svg class="icon"><use href="#i-download"/></svg>
                 <span data-i18n="projects.desktop">Application Windows</span>
               </span>
+              <ol class="flow"><li><span>pywebview</span></li><li><span>Flask</span></li><li><span>SQLAlchemy</span></li></ol>
             </div>
             <div class="project-body">
               <h3 class="project-title">Sen Vaisselle</h3>
@@ -619,7 +807,6 @@
                 par GitHub Actions, avec une sauvegarde automatique à chaque ouverture.
               </p>
               <p class="project-note" data-i18n="projects.sen_note">
-                <svg class="icon"><use href="#i-dot"/></svg>
                 Données de l'ancienne version migrées et réconciliées, sans aucun écart.
               </p>
               <ul class="chips chips-sm">
@@ -628,7 +815,7 @@
               </ul>
               <div class="project-links">
                 <span class="plink plink-muted">
-                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo privé</span>
+                  <svg class="icon"><use href="#i-lock"/></svg><span data-i18n="projects.repo_private">Repo GitHub privé</span>
                 </span>
               </div>
             </div>
@@ -748,6 +935,15 @@
 
         <div class="path-grid">
           <ol class="timeline reveal">
+            <li class="tl-item tl-now">
+              <span class="tl-dot"></span>
+              <span class="tl-date" data-i18n="path.devops_date">Depuis octobre 2026 · en cours</span>
+              <h3 class="tl-title" data-i18n="path.devops_t">Apprentissage du DevOps en autodidacte</h3>
+              <p class="tl-org" data-i18n="path.devops_org">Parcours personnel, hors diplôme</p>
+              <p class="tl-detail" data-i18n="path.devops_d">
+                Administration Linux pratiquée sur un serveur Ubuntu de labo : droits, comptes, processus et services systemd. Au programme ensuite : réseau, Docker en profondeur, intégration et déploiement continus.
+              </p>
+            </li>
             <li class="tl-item">
               <span class="tl-dot"></span>
               <span class="tl-date">2022 – 2025</span>
@@ -856,6 +1052,9 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="particules.js?v=2026-12-30" defer></script>
+  <script src="terminal.js?v=2026-12-30" defer></script>
+  <script src="cartes.js?v=2026-12-30" defer></script>
+  <script src="script.js?v=2026-12-30"></script>
 </body>
 </html>

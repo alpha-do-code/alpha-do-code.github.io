@@ -14,16 +14,14 @@
   var themeToggle = document.getElementById("themeToggle");
 
   function currentTheme() {
-    var explicit = root.getAttribute("data-theme");
-    if (explicit) return explicit;
-    return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
 
   function setTheme(theme) {
     root.setAttribute("data-theme", theme);
     try { localStorage.setItem("theme", theme); } catch (e) {}
-    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#FFFFFF" : "#0B0F14");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#FFFFFF" : "#000000");
   }
 
   if (themeToggle) {
@@ -36,6 +34,19 @@
 
   var EN = {
     "a11y.skip": "Skip to content",
+
+    "board.title": "My live services, tested just now from your browser",
+    "board.wait": "checking",
+    "board.ok": "responds in",
+    "board.ko": "not verified",
+
+    "term.hint": "This terminal is real: type a command, or pick one.",
+    "term.help": "help",
+    "term.projects": "projects",
+
+    "stack.ml": "Machine learning (certified)",
+    "stack.analysis": "Data analysis",
+    "stack.docker": "Docker (basics)",
 
     "nav.about": "About",
     "nav.stack": "Stack",
@@ -90,7 +101,7 @@
     "projects.internal": "Internal code, not public",
     "projects.wip": "In development",
     "projects.repo_soon": "Repo public soon",
-    "projects.repo_private": "Private repo",
+    "projects.repo_private": "Private GitHub repo",
     "projects.multiplatform": "Android & iOS",
     "projects.live_beta": "Live · beta",
     "projects.app": "Open the app",
@@ -100,7 +111,7 @@
     "projects.gaye_desc": "A full online store. Client / server architecture: React + Vite on the front, Node.js + Express + TypeScript on the API, MongoDB for storage. Shipped a multi-service architecture with no hosting budget (Vercel, Render, MongoDB Atlas, Cloudinary). Security: JWT, bcrypt, Helmet, rate limiting.",
     "projects.gaye_note": "Wave mobile payment is still being integrated, disabled in the UI until it works end to end.",
 
-    "projects.comm_title": "Community platform — FEVEO 2050",
+    "projects.comm_title": "Community platform",
     "projects.comm_role": "Front-end & API contribution · v1 shipped · 2026",
     "projects.comm_desc": "First version of a community and messaging space for a community of members in financial inclusion, designed to plug into the group's electronic wallet. Contributed to the front end and the API, then production monitoring and user-incident fixes.",
 
@@ -108,6 +119,19 @@
     "projects.ndim_desc": "Trip assistance for the TATA AFTU bus network in Dakar: route search, fare by segment, offline mode. Flutter mobile app, Node.js + Express API with PostgreSQL and PostGIS, OpenStreetMap tiles with no proprietary key.",
 
     "projects.desktop": "Windows app",
+    "projects.online": "Live",
+    "projects.market_title": "Marketplace",
+    "projects.market_role": "Team contribution · improvements and bug fixes · 2026",
+    "projects.market_desc": "The community's online shop and physical stores: catalogue, orders, point of sale, warehouses, stock and Wave payment. I helped improve the platform and fix its bugs, notably on point of sale, stock, store monitoring and mobile ordering.",
+    "projects.lms_title": "Online learning",
+    "projects.lms_role": "Team contribution · improvements and bug fixes · 2026",
+    "projects.lms_desc": "Platform for selling and following online courses. I helped improve the platform and fix its bugs, notably on the interface, the student and teacher areas, PDF documents and video upload.",
+    "projects.boulangerie_role": "Management PWA, usable offline · solo project · 2026",
+    "projects.boulangerie_desc": "Deliveries to resellers, unsold goods, payments and customer debts, production, counter sales, expenses and results, in CFA francs. Each entry is saved on the phone, then sent to the server once the network is back. Several bakeries can sign up, each in its own space separated by RLS rules. Owner and manager have different rights, and every change is logged.",
+    "projects.jom_static": "Static export",
+    "projects.jom_role": "Website for a project management consultancy · 2026",
+    "projects.jom_desc": "Website for a consultancy based in Rufisque: three service areas with their own pages, training offer, references, and a two-step contact form. Next.js and TypeScript, exported as static pages and set up for Netlify. All content lives in a single file, so it can be updated without touching the pages.",
+    "projects.jom_note": "Some text and images are placeholders until the firm provides its final content.",
     "projects.sen_role": "Point of sale & stock management for a tableware shop · full rewrite · 2026",
     "projects.sen_desc": "Took over an old desktop app and rewrote it entirely: point of sale, credit sales with deposits, returns and cancellations, stock-in batches, physical inventory, expenses, PDF reports and 58/80 mm receipts. Flask, SQLAlchemy and Alembic migrations, argon2-hashed passwords, atomic stock writes. Shipped as an installable Windows program (pywebview, PyInstaller, Inno Setup), built and tested by GitHub Actions, with an automatic backup on every launch.",
     "projects.sen_note": "Data from the old version migrated and reconciled with zero discrepancies.",
@@ -147,6 +171,10 @@
 
     "path.kicker": "Background & certifications",
     "path.title": "Education and credentials",
+    "path.devops_date": "Since October 2026 · in progress",
+    "path.devops_t": "Self-taught DevOps",
+    "path.devops_org": "Personal learning path, not a degree",
+    "path.devops_d": "Hands-on Linux administration on an Ubuntu lab server: permissions, accounts, processes and systemd services. Next on the list: networking, Docker in depth, continuous integration and deployment.",
     "path.lic_t": "BSc in Computer Science, Software Engineering track",
     "path.lic_d": "Software design, databases, web and mobile development.",
     "path.bac_t": "Scientific Baccalaureate, S2 stream",
@@ -291,40 +319,7 @@
     paintProgress();
   }
 
-  if (finePointer && !reduce) {
-    // Hero : grille et halo qui suivent le pointeur
-    var hero = document.getElementById("hero");
-    if (hero) {
-      hero.addEventListener("pointermove", function (e) {
-        var r = hero.getBoundingClientRect();
-        hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
-        hero.style.setProperty("--my", (e.clientY - r.top) + "px");
-        hero.classList.add("is-pointer");
-      });
-      hero.addEventListener("pointerleave", function () { hero.classList.remove("is-pointer"); });
-    }
-
-    // Portrait : inclinaison 3D
-    var visual = document.querySelector(".hero-visual");
-    var photo = document.querySelector(".hero-photo");
-    if (visual && photo) {
-      visual.addEventListener("pointermove", function (e) {
-        var r = photo.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        photo.style.setProperty("--ry", ((px - 0.5) * 10).toFixed(2) + "deg");
-        photo.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
-        photo.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
-        photo.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
-        visual.classList.add("is-tilt");
-      });
-      visual.addEventListener("pointerleave", function () {
-        photo.style.setProperty("--rx", "0deg");
-        photo.style.setProperty("--ry", "0deg");
-        visual.classList.remove("is-tilt");
-      });
-    }
-
+  if (finePointer) {
     // Cartes : projecteur qui suit le pointeur
     document.addEventListener("pointermove", function (e) {
       var card = e.target.closest && e.target.closest(".spot");
@@ -334,6 +329,41 @@
       card.style.setProperty("--y", (e.clientY - r.top) + "px");
     }, { passive: true });
   }
+
+  // Le nom se décode lettre par lettre
+  if (!reduce) {
+    var GLYPHS = "ABEFHKLNPRSTXZ0123456789";
+    document.querySelectorAll("[data-decode]").forEach(function (el, line) {
+      var text = el.textContent;
+      var start = null;
+      function frame(t) {
+        if (start === null) start = t;
+        var solved = Math.floor((t - start - line * 250) / 65);
+        if (solved >= text.length) { el.textContent = text; return; }
+        // les glyphes changent toutes les 50 ms environ, pas à chaque image
+        if (!frame.last || t - frame.last > 50) {
+          frame.last = t;
+          el.textContent = text.split("").map(function (c, i) {
+            return i <= solved || c === " " ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }).join("");
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // Flux des projets : animés seulement quand la carte est à l'écran
+  if (!reduce && "IntersectionObserver" in window) {
+    var liveObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle("live", e.isIntersecting); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".project").forEach(function (el) { liveObs.observe(el); });
+  }
+
+  document.querySelectorAll(".stack-card .chips").forEach(function (list) {
+    Array.prototype.forEach.call(list.children, function (chip, i) { chip.style.setProperty("--n", i); });
+  });
 
   // Liste de contrôle : les segments s'allument l'un après l'autre
   document.querySelectorAll(".checkbar i").forEach(function (seg, i) {
@@ -366,19 +396,27 @@
   // Projets en ligne : vérification réelle depuis le navigateur du visiteur.
   // En cas d'échec on n'affiche rien de plus : un bloqueur ou le réseau du
   // visiteur ne prouve pas que le service est tombé.
-  document.querySelectorAll("[data-live]").forEach(function (badge) {
-    var url = badge.getAttribute("data-live");
-    var check = badge.querySelector(".live-check");
+  // Une seule requête par service, partagée entre le tableau du hero et les badges.
+  document.querySelectorAll("[data-service]").forEach(function (row) {
+    var url = row.getAttribute("data-service");
     var ctrl = "AbortController" in window ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    var t0 = performance.now();
+
+    function show(state) {
+      row.classList.add(state);
+      row.querySelectorAll("[data-state]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-state") !== state;
+      });
+    }
+
     fetch(url, { mode: "no-cors", cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function () {
-        if (check) check.hidden = false;
-        badge.setAttribute("title", root.getAttribute("lang") === "en"
-          ? "Reachable right now, checked from your browser"
-          : "Joignable à l'instant, vérifié depuis votre navigateur");
+        row.querySelector(".ms").textContent = Math.round(performance.now() - t0) + " ms";
+        show("ok");
+        document.querySelectorAll('[data-live="' + url + '"] .live-check').forEach(function (el) { el.hidden = false; });
       })
-      .catch(function () {})
+      .catch(function () { show("ko"); })
       .finally(function () { clearTimeout(timer); });
   });
 
